@@ -38,6 +38,13 @@ request is in flight. All of it switches off under `prefers-reduced-motion: redu
 | Checkout summary | ![checkout](screenshots/checkout.png) | ![checkout mobile](screenshots/checkout-mobile.png) |
 | Live order tracking timeline | ![tracking](screenshots/tracking.png) | ![tracking mobile](screenshots/tracking-mobile.png) |
 
+## Engineering
+
+- **API test suite:** 19 end-to-end tests (64 assertions) that start the real PHP front controller and drive it over HTTP: registration and sessions, validation, ownership checks, server-side order totals, the delivery-fee rule, minimum order, price snapshots, order privacy and cancellation. They run against SQLite so no database server is needed; real MySQL is covered by the smoke test below.
+- **Docker Compose:** MySQL 8.4, the PHP API and nginx serving the React client start with one command.
+- **CI (GitHub Actions):** PHP lint and tests on PHP 8.3, the client production build, and a Docker smoke test that boots the whole stack and checks health, registration and the session endpoint against real MySQL.
+- **Endpoints added in this round:** `POST /api/orders/{id}/cancel` (owner only, only before the kitchen starts, timeline event written atomically) and `GET /api/health`.
+
 ## Source code
 
 The full source code for this project - the React client, the PHP REST API, and the
