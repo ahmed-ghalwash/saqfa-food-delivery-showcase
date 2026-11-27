@@ -1,0 +1,39 @@
+# Saqfa - Food Delivery
+
+Food delivery that celebrates Egyptian street food and local restaurants.
+
+Full-stack concept application: a **React 18** single-page client, a **PHP 8 REST API**
+(framework-free, PDO with prepared statements) and a **MySQL** database.
+
+## Features
+
+- Restaurant discovery with cuisine and text filters
+- Per-restaurant menus grouped by category with a live cart
+- Server-side order pricing: dish prices are always read from the database, never from the request
+- Order status timeline (placed to delivered) backed by an event table
+- Free delivery threshold and per-restaurant minimum order enforced in the API
+
+## Tech stack
+
+| Layer | Tech |
+| --- | --- |
+| Front end | React 18, Vite, React Router |
+| Back end | PHP 8.1+, PDO (native prepared statements), PHP sessions |
+| Database | MySQL 8 (InnoDB, foreign keys, transactions) |
+
+## Screenshots
+
+| Screen | Desktop | Mobile |
+| --- | --- | --- |
+| Restaurant discovery feed | ![discover](screenshots/discover.png) | ![discover mobile](screenshots/discover-mobile.png) |
+| Restaurant menu with cart | ![menu](screenshots/menu.png) | ![menu mobile](screenshots/menu-mobile.png) |
+| Checkout summary | ![checkout](screenshots/checkout.png) | ![checkout mobile](screenshots/checkout-mobile.png) |
+| Live order tracking timeline | ![tracking](screenshots/tracking.png) | ![tracking mobile](screenshots/tracking-mobile.png) |
+
+## Source code
+
+The full source code for this project - the React client, the PHP REST API, and the
+database schema with seed data - is kept in a **private repository**.
+
+It is available on request: reach out through my
+[GitHub profile](https://github.com/ahmed-ghalwash) and I will be happy to share it.
